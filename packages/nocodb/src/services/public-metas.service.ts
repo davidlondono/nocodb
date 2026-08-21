@@ -371,6 +371,12 @@ export class PublicMetasService {
     });
   }
 
+  // IMPORTANT: Base share (shared base link) is NOT password-protected.
+  // Do not confuse it with view share (`viewMetaGet` above), which DOES take a
+  // password and validates it via `View.verifyPassword`. A shared base is
+  // reachable by anyone holding its `uuid` — there is no `xc-password` header,
+  // no password param, and no password check here. (The `Base.password` column
+  // exists for historical reasons but is never verified on public access.)
   async publicSharedBaseGet(
     context: NcContext,
     param: { sharedBaseUuid: string },

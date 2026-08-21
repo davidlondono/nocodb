@@ -50,6 +50,11 @@ export default class Base implements BaseType {
 
   // shared base props
   uuid?: string;
+  // NOTE: base share has NO password. Unlike a shared view (`View.password`,
+  // enforced via `View.verifyPassword` in `publicSharedBaseGet`'s sibling
+  // `viewMetaGet`), this column is never validated on public access — a shared
+  // base is reachable by anyone with its `uuid`. Kept only for historical
+  // compatibility. Don't treat base share as view-share-with-password.
   password?: string;
   roles?: string;
   fk_custom_url_id?: string;
