@@ -155,9 +155,7 @@ export class HooksService {
           hookId: hook.id,
         });
         const walk = async (f: Filter): Promise<Record<string, unknown>> => {
-          const children = f.is_group
-            ? (await f.getChildren(context)) ?? []
-            : [];
+          const children = f.is_group ? (await f.getChildren()) ?? [] : [];
           const childNodes = await Promise.all(
             children.map((c) => walk(c as Filter)),
           );

@@ -131,7 +131,7 @@ export class HookHandlerService implements OnModuleInit, OnModuleDestroy {
           await Promise.all(
             models
               .filter((m) => relatedModelIds.has(m.id))
-              .map((m) => m.getColumns(context)),
+              .map((m) => m.getColumns()),
           );
 
           const formattedData = transformDataForMailRendering(

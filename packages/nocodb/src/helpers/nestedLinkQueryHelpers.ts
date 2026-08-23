@@ -321,8 +321,7 @@ export async function restrictQueryToExposedColumns(
   if (!whereKeys.length && !sortKeys.length) return;
 
   const aliasColObjMap =
-    preResolvedAliasColObjMap ??
-    (await model.getAliasColObjMap(columns));
+    preResolvedAliasColObjMap ?? (await model.getAliasColObjMap(columns));
 
   // Drop only the offending leaves and re-emit the survivors: dropping the whole
   // `where` would turn a multi-field search into "return every record".
@@ -369,9 +368,7 @@ export async function restrictNestedLinkQueryForColumn(
 ): Promise<void> {
   if (!query || !column || !isLinksOrLTAR(column)) return;
 
-  const colOptions = await column.getColOptions<LinkToAnotherRecordColumn>(
-    context,
-  );
+  const colOptions = await column.getColOptions<LinkToAnotherRecordColumn>();
   if (!colOptions) return;
 
   const relatedModel = await colOptions.getRelatedTable();

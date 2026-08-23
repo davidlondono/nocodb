@@ -417,10 +417,7 @@ export class FiltersService {
       );
       const after = await Filter.get(context, before.id, ncMeta);
 
-      const parentData = await before.extractRelatedParentMetas(
-        context,
-        ncMeta,
-      );
+      const parentData = await before.extractRelatedParentMetas(ncMeta);
 
       this.appHooksService.emit(AppEvents.FILTER_UPDATE, {
         filter: { ...before, logical_op },

@@ -240,7 +240,6 @@ async function getSampleColumnValue(
         const relColOpt = await colOpt
           .getRelationColumn()
           .then((r) => r.getColOptions<LinkToAnotherRecordColumn>());
-        const { refContext } = relColOpt.getRelContext();
         const sampleVal = await getSampleColumnValue(
           context,
           await colOpt.getLookupColumn(),
@@ -450,7 +449,7 @@ export async function populateSampleCommentPayload(
   includeUser = false,
   user?: SampleUser,
 ) {
-  await model.getColumns(context);
+  await model.getColumns();
 
   const pvColumn =
     model.columns?.find((c) => c.pv) ?? model.columns?.[0] ?? null;

@@ -412,7 +412,7 @@ export class DataImportProcessor {
         req,
         log,
       });
-      await model.getColumns(context);
+      await model.getColumns();
     }
 
     // ── Build source-col → dest-col map
@@ -571,7 +571,7 @@ export class DataImportProcessor {
 
     const model = await Model.get(context, tableId);
     if (!model) NcError.tableNotFound(tableId);
-    await model.getColumns(context);
+    await model.getColumns();
 
     // Existing titles — a create request matching one of these maps to the
     // existing field instead of creating a duplicate.
@@ -625,7 +625,7 @@ export class DataImportProcessor {
 
     const created = new Map<string, ColumnType>();
     if (createdTitleBySource.size) {
-      await model.getColumns(context);
+      await model.getColumns();
       const byTitle = new Map<string, any>();
       for (const c of model.columns as any[]) {
         if (c.title) byTitle.set(c.title, c);

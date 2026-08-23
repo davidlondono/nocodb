@@ -2343,7 +2343,7 @@ export class ImportService {
   ) {
     if (source.type !== 'pg') return;
 
-    await model.getColumns(context);
+    await model.getColumns();
     const aiColumns = model.columns.filter((c) => c.ai);
     if (!aiColumns.length) return;
 
