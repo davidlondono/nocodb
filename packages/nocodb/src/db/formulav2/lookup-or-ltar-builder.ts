@@ -290,7 +290,7 @@ export const lookupOrLtarBuilder =
       ) {
         const cfg = await loadLookupSortAndLimit(context, column);
         if (cfg.hasConfig && cfg.limitVal > 0) {
-          const refModel = await singleLevelLookupCol.getModel(refContext);
+          const refModel = await singleLevelLookupCol.getModel();
           const refBaseModel = await Model.getBaseModelSQL(refContext, {
             model: refModel,
             dbDriver: knex,

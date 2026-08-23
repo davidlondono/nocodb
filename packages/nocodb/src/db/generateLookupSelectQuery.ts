@@ -88,10 +88,10 @@ export async function getRefTableColumnForFilter(
 
   const colOpt = await relationCol.getColOptions<
     LinkToAnotherRecordColumn | LinksColumn
-  >({ ...context, base_id: relationCol.base_id });
-  const model = await colOpt.getRelatedTable(context);
+  >();
+  const model = await colOpt.getRelatedTable();
   const modelContext = { ...context, base_id: model.base_id };
-  const cols = await model.getColumns(modelContext);
+  const cols = await model.getColumns();
 
   const pkCol = cols.find((col) => col.pk);
   if (!pkCol) return null;
@@ -437,7 +437,7 @@ export default async function generateLookupSelectQuery({
       if (column.uidt === UITypes.Lookup && rootIsPg) {
         const cfg = await loadLookupSortAndLimit(rootContext, column);
         if (cfg.hasConfig && cfg.limitVal > 0) {
-          const outerRefModel = await lookupColumn.getModel(context);
+          const outerRefModel = await lookupColumn.getModel();
           const outerRefBaseModel = await Model.getBaseModelSQL(context, {
             model: outerRefModel,
             dbDriver: knex,

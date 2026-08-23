@@ -787,7 +787,7 @@ export class DataV3Service {
     // columns are loaded. The fresh model from getBaseModelSQL isn't hydrated in
     // CE, so load columns before the first extractPksValues call below (the
     // sibling nestedLink path does the same).
-    await baseModel.model.getColumns(baseModel.context);
+    await baseModel.model.getColumns();
 
     // Extract inserted record PK values via extractPksValues (NOT the single
     // primaryKey) so composite-PK tables get the full `___`-joined string. This

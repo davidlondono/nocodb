@@ -209,7 +209,7 @@ export const selectObject = (baseModel: IBaseModelSqlV2, logger: Logger) => {
             const columnName = await getColumnName(
               baseModel.context,
               column,
-              _columns || (await baseModel.model.getColumns(baseModel.context)),
+              _columns || (await baseModel.model.getColumns()),
             );
             res[sanitize(getAs(column) || columnName)] = baseModel.dbDriver.raw(
               `TO_CHAR(??, 'HH24:MI:SS')`,

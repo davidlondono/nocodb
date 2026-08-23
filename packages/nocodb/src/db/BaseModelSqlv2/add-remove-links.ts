@@ -1502,7 +1502,7 @@ export const addOrRemoveLinks = (baseModel: IBaseModelSqlV2) => {
   }) => {
     const context = baseModel.context;
 
-    const column = (await baseModel.model.getColumns(context)).find(
+    const column = (await baseModel.model.getColumns()).find(
       (c) => c.id === colId,
     );
     if (!column || !isLinksOrLTAR(column)) {
@@ -1510,14 +1510,13 @@ export const addOrRemoveLinks = (baseModel: IBaseModelSqlV2) => {
         `Link column not found: ${colId}`,
       );
     }
-    const colOptions = (await column.getColOptions(
-      context,
-    )) as LinkToAnotherRecordColumn;
+    const colOptions =
+      (await column.getColOptions()) as LinkToAnotherRecordColumn;
 
     // Ordering lives on the junction Order column — only present for v2
     // junction-based links on NocoDB-managed sources. Its absence gates out
     // hm/bt, v1 links, and external junctions with a clear error.
-    const { mmContext } = colOptions.getRelContext(context);
+    const { mmContext } = colOptions.getRelContext();
     const orderCol = await colOptions.getMMChildOrderColumn(mmContext);
     if (!orderCol) {
       NcError.get(context).unprocessableEntity(
@@ -1525,9 +1524,9 @@ export const addOrRemoveLinks = (baseModel: IBaseModelSqlV2) => {
       );
     }
 
-    const vChildCol = await colOptions.getMMChildColumn(mmContext);
-    const vParentCol = await colOptions.getMMParentColumn(mmContext);
-    const vTable = await colOptions.getMMModel(mmContext);
+    const vChildCol = await colOptions.getMMChildColumn();
+    const vParentCol = await colOptions.getMMParentColumn();
+    const vTable = await colOptions.getMMModel();
     const assocBaseModel = await Model.getBaseModelSQL(mmContext, {
       model: vTable,
       dbDriver: baseModel.dbDriver,
