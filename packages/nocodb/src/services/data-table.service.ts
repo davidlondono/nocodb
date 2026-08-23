@@ -419,7 +419,7 @@ export class DataTableService {
     },
   ) {
     const pkColumns = await model
-      .getColumns(context)
+      .getColumns()
       .then((cols) => cols.filter((col) => col.pk));
 
     const result = (Array.isArray(body) ? body : [body]).map((row) => {
@@ -446,7 +446,7 @@ export class DataTableService {
       return;
     }
 
-    await model.getColumns(context);
+    await model.getColumns();
 
     const keys = new Set();
 
@@ -510,17 +510,15 @@ export class DataTableService {
 
     const column = await this.getColumn(context, param);
 
-    const colOptions = await column.getColOptions<LinkToAnotherRecordColumn>(
-      context,
-    );
+    const colOptions = await column.getColOptions<LinkToAnotherRecordColumn>();
 
     // The related table may live in another base (cross-base link). Build the
     // projection in the related table's own context — otherwise `getAst` loads its
     // columns under the parent base, resolves none, and `nocoExecute` below strips
     // every field (returning empty `{}` records). Mirrors `getLinkedDataList`.
-    const { refContext } = colOptions.getRelContext(context);
+    const { refContext } = colOptions.getRelContext();
 
-    const relatedModel = await colOptions.getRelatedTable(refContext);
+    const relatedModel = await colOptions.getRelatedTable();
 
     // Strip caller-supplied where/sort references to columns the link doesn't expose
     // (cross-base / visibility-limited related tables). This is NOT the view-`show`
@@ -912,14 +910,12 @@ export class DataTableService {
     }
 
     const column = await this.getColumn(context, param);
-    const colOptions = await column.getColOptions<LinkToAnotherRecordColumn>(
-      context,
-    );
+    const colOptions = await column.getColOptions<LinkToAnotherRecordColumn>();
 
-    const { refContext } = await colOptions.getParentChildContext(context);
+    const { refContext } = await colOptions.getParentChildContext();
 
-    const relatedModel = await colOptions.getRelatedTable(refContext);
-    await relatedModel.getColumns(refContext);
+    const relatedModel = await colOptions.getRelatedTable();
+    await relatedModel.getColumns();
 
     if (!colOptions.fk_mm_model_id) {
       return { swapEntry: null, feResponse: undefined };
@@ -1657,7 +1653,7 @@ export class DataTableService {
 
     const { refContext } = (
       relationColumn.colOptions as LinkToAnotherRecordColumn
-    ).getRelContext(context);
+    ).getRelContext();
 
     return this.dataList(refContext, {
       query: {

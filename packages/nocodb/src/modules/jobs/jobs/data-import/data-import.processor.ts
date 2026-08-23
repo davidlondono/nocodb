@@ -395,7 +395,7 @@ export class DataImportProcessor {
     const model = await Model.get(context, tableId);
     if (!model) NcError.tableNotFound(tableId);
     if (!tableName) tableName = model.title;
-    await model.getColumns(context);
+    await model.getColumns();
 
     // ── Create any user-requested new columns on the existing table before
     // resolving the map, then refresh so they're picked up below.

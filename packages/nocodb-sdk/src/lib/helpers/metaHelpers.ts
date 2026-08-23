@@ -12,7 +12,7 @@ import type { TableType } from '~/lib/Api';
 export function getMetaWithCompositeKey(
   metas: Record<string, TableType> | undefined,
   baseId: string | undefined,
-  tableId: string
+  tableId: string,
 ): TableType | undefined {
   if (!metas) return undefined;
   if (baseId) {
